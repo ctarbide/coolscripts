@@ -31,6 +31,13 @@ setopt HIST_IGNORE_DUPS
 setopt HIST_IGNORE_SPACE
 @
 
+disable implicit multiple redirections (e.g. pipe + explicit
+redirection)
+
+<<zsh options>>=
+unsetopt MULTIOS
+@
+
 <<common aliases>>=
 alias ls='ls --color=auto -F'
 alias ll='ls -alhF'
@@ -60,7 +67,8 @@ Nice, small and fast emacs-like editors.
 <<exports>>=
 # EDITOR=em
 # EDITOR=mg
-EDITOR=jove
+# EDITOR=jove
+EDITOR=emacs
 export EDITOR
 @
 
