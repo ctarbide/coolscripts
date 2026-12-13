@@ -35,7 +35,17 @@ fi
 # tmux does not allow '.' on a session name
 sess=`echo "${sess}" | sed 's,\.,_,g'`
 
-tmux new-session -d -s "${sess}"
+set -x
+
+if [ "${#where}" -ge 80 -a x"${SHELL:+${SHELL##*/}}" = x"zsh" ]; then
+    set -- -d
+    set -- "$@" -e 'DEFERRED_ZSH_PS1=%F{blue}../%30>>%1d%>>%F{green}..%f%F{blue}%30<<%1d%<<%f %# '
+    set -- "$@" -s "${sess}"
+    tmux new-session "$@"
+else
+    tmux new-session -d -s "${sess}"
+fi
+
 tmux send-keys -t "${sess}:0" "cd '${where}'" C-m clear C-m
 tmux rename-window -t "${sess}:0" 'home'
 tmux switch-client -t "${sess}"

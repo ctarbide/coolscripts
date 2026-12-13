@@ -23,7 +23,15 @@ CHMOD='chmod 0444' nofake.sh --error -L -R.bashrc shell-tips.nw -o ~/.bashrc
 <<git aliases>>
 <<perl5 local::lib>>
 <<set ~/local>>
+<<deferred zsh promp>>
 <<exports>>
+@
+
+<<deferred zsh promp>>=
+if [ x"${DEFERRED_ZSH_PS1}" != x ]; then
+    PS1=${DEFERRED_ZSH_PS1}
+    export PS1
+fi
 @
 
 <<zsh options>>=
@@ -172,6 +180,13 @@ alias substr20-prompt='PS1='"'"'%F{blue}%20>>%~%>>%F{green}..%f%F{blue}%20<<%2d%
 alias substr30-prompt='PS1='"'"'%F{blue}%30>>%~%>>%F{green}..%f%F{blue}%30<<%2d%<<%f %# '"'"''
 alias substr40-prompt='PS1='"'"'%F{blue}%40>>%~%>>%F{green}..%f%F{blue}%40<<%2d%<<%f %# '"'"''
 alias substr50-prompt='PS1='"'"'%F{blue}%50>>%~%>>%F{green}..%f%F{blue}%50<<%2d%<<%f %# '"'"''
+
+alias small-prompt-substr10='PS1='"'"'%F{blue}../%10>>%1d%>>%F{green}..%f%F{blue}%10<<%1d%<<%f %# '"'"''
+alias small-prompt-substr15='PS1='"'"'%F{blue}../%15>>%1d%>>%F{green}..%f%F{blue}%15<<%1d%<<%f %# '"'"''
+alias small-prompt-substr20='PS1='"'"'%F{blue}../%20>>%1d%>>%F{green}..%f%F{blue}%20<<%1d%<<%f %# '"'"''
+alias small-prompt-substr30='PS1='"'"'%F{blue}../%30>>%1d%>>%F{green}..%f%F{blue}%30<<%1d%<<%f %# '"'"''
+alias small-prompt-substr40='PS1='"'"'%F{blue}../%40>>%1d%>>%F{green}..%f%F{blue}%40<<%1d%<<%f %# '"'"''
+alias small-prompt-substr50='PS1='"'"'%F{blue}../%50>>%1d%>>%F{green}..%f%F{blue}%50<<%1d%<<%f %# '"'"''
 @
 
 <<perl5 local::lib>>=
