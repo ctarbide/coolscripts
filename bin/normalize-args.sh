@@ -1,38 +1,80 @@
-#!/bin/sh
-exec perl -lne'
-next if m{^\s*#};
-# my $line = $_;
-s,\\\s*$,,;
-s,%,%25,g;
-s,\134\134,%5c%5c,g;
-s,\134\047,%27,g;
-s,\134\042,%22,g;
-s,\134,%5c,g;
-s{
-    (?:([^\047\042\s]*)\047) ( .*? ) (?:\047([^\047\042\s]*)) |
-    (?:([^\047\042\s]*)\042) ( .*? ) (?:\042([^\047\042\s]*)) |
-    ( [^\047\042\s]+ )
-}{
-    # print qq{"[1:$1][2:$2][3:$3][4:$4][5:$5][6:$6][7:$7][$line]};
-    if (defined($2)) {
-        $s = qq{${1}${2}${3}};
-    } elsif (defined($5)) {
-        my $s4 = $4;
-        my $s6 = $6;
-        ($s = $5) =~ s,%27|\047,\047\042\047\042\047,g;
-        $s = qq{${s4}${s}${s6}};
-    } elsif ($7) {
-        next if $7 eq q{%5c}; # only a line continuation
-        ($s = $7) =~ s,%5c$,,; # remove line continuation, if any
-    } else {
-        $s = q{exhaustion};
+#!/usr/bin/env perl
+# generated from normalize-args.nw
+eval 'exec perl -wS $0 ${1+"$@"}'
+    if 0;
+use 5.006; # perl v5.6.0 was released on March 22, 2000
+use strict;
+use warnings FATAL => qw{uninitialized void inplace};
+use bytes;
+local $\ = "\n";
+sub drain_and_return (\@) {
+    my @res = @{ $_[0] };
+    @{ $_[0] } = ();
+    @res;
+}
+sub arg_is_cooked (\@) {
+    my $arg = join q{}, map {index($_, qq{\047}) < 0 ? $_ : do {
+        s,\047,\047"\047"\047,g; $_;
+    }} drain_and_return @{ $_[0] };
+    return length $arg ? do {
+        ($arg = qq{\047${arg}\047}) =~ s,^\047\047|\047\047$,,g;
+        $arg;
+    } : qq{\047\047};
+}
+sub normalize_args ($) {
+    my (@input, @args, @acc) = (split //, $_[0]);
+
+    # $mode: skipping [w]hitespace, [u]nquoted, [s]ingle quoted, [d]ouble quoted
+    my $mode = q{w};
+
+    while (my ($a, $b, $c) = splice @input, 0, 1) {
+        $b = @input ? $input[0] : q{};
+        $c = $a . $b;
+        if ($mode eq q{w}) {
+            if ($a =~ m{\s})         { 0; } # skip whitespace
+            elsif ($c eq qq{\\\n})   { shift @input; } # line continuation
+            elsif ($a eq qq{\047})   { $mode = q{s}; }
+            elsif ($a eq qq{\042})   { $mode = q{d}; }
+            else                     { $mode = q{u}; unshift @input, $a; }
+        } elsif ($mode eq q{u}) {
+            if ($c eq qq{\\\\})      { push @acc, qq{\\}; shift @input; }
+            elsif ($c eq qq{\\\$})   { push @acc, q{$}; shift @input; }
+            elsif ($c eq qq{\\\140}) { push @acc, qq{\140}; shift @input; } # backquote
+            elsif ($c eq qq{\\\042}) { push @acc, qq{\042}; shift @input; }
+            elsif ($c eq qq{\\\n})   { shift @input; } # line continuation
+            elsif ($a eq qq{\\}) {   # quoting
+                die q{syntax error, no quoting character} unless @input;
+                push @acc, $b; shift @input;
+            }
+            elsif ($a eq qq{\047})   { $mode = q{s}; }
+            elsif ($a eq qq{\042})   { $mode = q{d}; }
+            elsif ($a =~ m{\s})      { $mode = q{w}; push @args, arg_is_cooked @acc; }
+            else                     { push @acc, $a; }
+        } elsif ($mode eq q{s}) {
+            if ($a eq qq{\047})      { $mode = q{u}; }
+            else                     { push @acc, $a; }
+        } elsif ($mode eq q{d}) {
+            if ($c eq qq{\\\\})      { push @acc, qq{\\}; shift @input; }
+            elsif ($c eq qq{\\\$})   { push @acc, q{$}; shift @input; }
+            elsif ($c eq qq{\\\140}) { push @acc, qq{\140}; shift @input; } # backquote
+            elsif ($c eq qq{\\\042}) { push @acc, qq{\042}; shift @input; }
+            elsif ($c eq qq{\\\n})   { shift @input; } # line continuation
+            elsif ($a eq qq{\\})     { push @acc, $c; shift @input; } # quoting
+            elsif ($a eq qq{\042})   { $mode = q{u}; }
+            else                     { push @acc, $a; }
+        } else {
+            die q{exhaustion};
+        }
     }
-    if ($s) {
-        $s =~ s/%([0-9a-f]{2})/chr hex $1/gei;
-        $s = qq{\047} . $s . qq{\047};
-        $s =~ s,^\047\047|\047\047$,,g;
-        print $s;
-    } else {
-        print qq{\047\047};
+    if (@acc) {
+        if ($mode eq q{u}) {
+            push @args, arg_is_cooked @acc;
+        } else {
+            die q{syntax error};
+        }
+    } elsif ($mode ne q{w}) {
+        die qq{syntax error, mode: ${mode}};
     }
-}gex' -- "$@"
+    return @args;
+}
+print for normalize_args do {local $/; <>};

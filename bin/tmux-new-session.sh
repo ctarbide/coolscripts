@@ -35,8 +35,6 @@ fi
 # tmux does not allow '.' on a session name
 sess=`echo "${sess}" | sed 's,\.,_,g'`
 
-set -x
-
 if [ "${#where}" -ge 80 -a x"${SHELL:+${SHELL##*/}}" = x"zsh" ]; then
     set -- -d
     set -- "$@" -e 'DEFERRED_ZSH_PS1=%F{blue}../%30>>%1d%>>%F{green}..%f%F{blue}%30<<%1d%<<%f %# '

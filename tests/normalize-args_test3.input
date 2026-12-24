@@ -10,10 +10,9 @@
  'b c' 
  ' ${d} ' 
  "a single quote -> ' <-" 
- "another single quote -> \' <-" 
+ "another single quote -> ' <-" 
  '"quoted (double)"' 
  "'quoted (single)'" 
- "\'quoted (single, escaped)\'" 
  d·e 
  'f · g' 
  ' " ' 

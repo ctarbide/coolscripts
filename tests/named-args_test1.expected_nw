@@ -1,0 +1,98 @@
+<<set phony targets>>=
+
+<<push phony targets>>=
+
+<<set sources>>=
+set -- "$@" 'Makefile.nw';
+set -- "$@" 'create-config.nw';
+set -- "$@" 'cstrng.nw';
+set -- "$@" 'detokenize.nw';
+set -- "$@" 'encrypt.nw';
+set -- "$@" 'feh-smart-latest.nw';
+set -- "$@" 'git-last-modified.nw';
+set -- "$@" 'localely.nw';
+set -- "$@" 'nwsplit.nw';
+set -- "$@" 'repl.nw';
+set -- "$@" 'shuffle.nw';
+set -- "$@" 'stretch.nw';
+set -- "$@" 'tokenize.nw';
+set -- "$@" 'unshuffle.nw';
+<<push sources>>=
+push(@$listref, q{Makefile.nw});
+push(@$listref, q{create-config.nw});
+push(@$listref, q{cstrng.nw});
+push(@$listref, q{detokenize.nw});
+push(@$listref, q{encrypt.nw});
+push(@$listref, q{feh-smart-latest.nw});
+push(@$listref, q{git-last-modified.nw});
+push(@$listref, q{localely.nw});
+push(@$listref, q{nwsplit.nw});
+push(@$listref, q{repl.nw});
+push(@$listref, q{shuffle.nw});
+push(@$listref, q{stretch.nw});
+push(@$listref, q{tokenize.nw});
+push(@$listref, q{unshuffle.nw});
+<<set targets>>=
+set -- "$@" 'cat-README.sh';
+set -- "$@" 'create-config.sh';
+set -- "$@" 'cstrng.sh';
+set -- "$@" 'decrypt.sh';
+set -- "$@" 'detokenize';
+set -- "$@" 'detokenize--imports.nw';
+set -- "$@" 'detokenize.c';
+set -- "$@" 'encrypt.sh';
+set -- "$@" 'feh-smart-latest.sh';
+set -- "$@" 'find-strict.sh';
+set -- "$@" 'find.sh';
+set -- "$@" 'git-last-modified.sh';
+set -- "$@" 'head-README.sh';
+set -- "$@" 'localely-dist.nw';
+set -- "$@" 'make-index.sh';
+set -- "$@" 'new-item.sh';
+set -- "$@" 'nwsplit';
+set -- "$@" 'nwsplit--imports.nw';
+set -- "$@" 'nwsplit.c';
+set -- "$@" 'seed.sh';
+set -- "$@" 'show-README.sh';
+set -- "$@" 'show-config.sh';
+set -- "$@" 'shuffle-noseq.sh';
+set -- "$@" 'shuffle.sh';
+set -- "$@" 'stretch.sh';
+set -- "$@" 'test-shuffle-noseq.sh';
+set -- "$@" 'tokenize';
+set -- "$@" 'tokenize--imports.nw';
+set -- "$@" 'tokenize.c';
+set -- "$@" 'unshuffle.sh';
+set -- "$@" 'verify.sh';
+<<push targets>>=
+push(@$listref, q{cat-README.sh});
+push(@$listref, q{create-config.sh});
+push(@$listref, q{cstrng.sh});
+push(@$listref, q{decrypt.sh});
+push(@$listref, q{detokenize});
+push(@$listref, q{detokenize--imports.nw});
+push(@$listref, q{detokenize.c});
+push(@$listref, q{encrypt.sh});
+push(@$listref, q{feh-smart-latest.sh});
+push(@$listref, q{find-strict.sh});
+push(@$listref, q{find.sh});
+push(@$listref, q{git-last-modified.sh});
+push(@$listref, q{head-README.sh});
+push(@$listref, q{localely-dist.nw});
+push(@$listref, q{make-index.sh});
+push(@$listref, q{new-item.sh});
+push(@$listref, q{nwsplit});
+push(@$listref, q{nwsplit--imports.nw});
+push(@$listref, q{nwsplit.c});
+push(@$listref, q{seed.sh});
+push(@$listref, q{show-README.sh});
+push(@$listref, q{show-config.sh});
+push(@$listref, q{shuffle-noseq.sh});
+push(@$listref, q{shuffle.sh});
+push(@$listref, q{stretch.sh});
+push(@$listref, q{test-shuffle-noseq.sh});
+push(@$listref, q{tokenize});
+push(@$listref, q{tokenize--imports.nw});
+push(@$listref, q{tokenize.c});
+push(@$listref, q{unshuffle.sh});
+push(@$listref, q{verify.sh});

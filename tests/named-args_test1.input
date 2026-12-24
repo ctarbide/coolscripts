@@ -1,0 +1,27 @@
+#name sources
+'Makefile.nw' create-config.nw repl.nw git-last-modified.nw
+nwsplit.nw tokenize.nw detokenize.nw localely.nw encrypt.nw
+feh-smart-latest.nw cstrng.nw stretch.nw shuffle.nw unshuffle.nw
+#name targets
+create-config.sh
+show-config.sh
+new-item.sh
+make-index.sh
+find.sh
+find-strict.sh
+head-README.sh
+show-README.sh
+cat-README.sh
+seed.sh cstrng.sh
+detokenize--imports.nw detokenize.c detokenize
+encrypt.sh decrypt.sh verify.sh
+feh-smart-latest.sh
+git-last-modified.sh
+localely-dist.nw
+nwsplit--imports.nw nwsplit.c nwsplit
+shuffle.sh shuffle-noseq.sh test-shuffle-noseq.sh
+stretch.sh
+tokenize--imports.nw tokenize.c tokenize
+unshuffle.sh
+#name phony targets
+
