@@ -6,33 +6,16 @@ same options as nofake, customized output
 @
 
 <<extract-and-normalize.pl - normalize @outputlines>>=
-<<normalize-args - vars>>
-my %args = ();
-for ("#name ${chunk}", @outputlines) {
-    chomp;
-    <<normalize-args - preamble>>
-    $args{$n} = [] if $names{$n} == 1;
-    push(@{$args{$n}}, $s);
-    <<normalize-args - postlude>>
-}
-for my $name (sort keys %args) {
-    my @args = sort @{$args{$name}};
-    <<normalize-args - set name>>
-    <<normalize-args - push name>>
-}
+my $name = $chunk;
+my @args = sort(normalize_args(join(q{ }, @outputlines)));
+<<normalize-args - set name>>
+<<normalize-args - push name>>
 @
 
 <<extract-and-normalize.pl - preamble>>=
-#!/usr/bin/env perl
-# automatically generated from extract-and-normalize.nw, nofake.nw and
-# normalize-args.nw
-eval 'exec perl -wS $0 ${1+"$@"}'
-    if 0;
-use 5.006; # perl v5.6.0 was released on March 22, 2000
-use strict;
-use warnings FATAL => qw{uninitialized void inplace};
+<<normalize-args - perl preamble>>
+# also automatically generated from extract-and-normalize.nw and nofake.nw
 use Carp ();
-local $\ = "\n";
 my $carp_or_croak = \&Carp::carp;
 @
 
@@ -128,9 +111,8 @@ extract-and-normalize.nw nofake.nw normalize-args.nw
 
 <<build extract-and-normalize.pl>>=
 set -eu
-set --
-set -- "$@" 'match handler' preamble postlude
-set -- "$@" 'push name' 'set name' vars
+set -- 'perl preamble' 'push name' 'set name' 'sub drain_and_return'
+set -- "$@" 'sub arg_is_cooked' 'sub normalize_args'
 rm -f extract-and-normalize--imports.nw
 PREFIX='normalize-args - ' nofake-export-chunks.sh "$@" \
     <normalize-args.nw >extract-and-normalize--imports.nw
