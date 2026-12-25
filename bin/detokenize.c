@@ -12,8 +12,11 @@
 #ifndef _POSIX_C_SOURCE
 #define _POSIX_C_SOURCE 200112L
 #endif
+#ifndef _DEFAULT_SOURCE
+#define _DEFAULT_SOURCE
+#endif
 #line 112 "detokenize.nw"
-#line 137 "detokenize.nw"
+#line 140 "detokenize.nw"
 #include <stdlib.h>
 #include <stdio.h>
 #include <fcntl.h>
@@ -23,33 +26,33 @@
 #include <string.h>
 #include <assert.h>
 #line 113 "detokenize.nw"
-#line 159 "detokenize.nw"
+#line 162 "detokenize.nw"
 #define OK                  0   /* status code for successful run */
 #define CANNOT_OPEN_FILE    1   /* status code for file access error */
 #define LINE_TOO_LONG       2   /* line longer than BUF_SIZE - 1 */
 #define READ_ONLY           0   /* read access code for system open */
-#line 151 "detokenize.nw"
+#line 154 "detokenize.nw"
 #if BUFSIZ >= 512
 #define BUF_SIZE            BUFSIZ
 #else
 #define BUF_SIZE            512
 #endif
-#line 164 "detokenize.nw"
+#line 167 "detokenize.nw"
 #line 15 "detokenize.nw"
 #define CONVERT_CRLF_TO_LF 1
-#line 284 "detokenize.nw"
+#line 287 "detokenize.nw"
 #line 16 "strscan.nw"
 #define STRSCAN_PTR(ctx) ((ctx)->beg + (ctx)->pos)
 #define STRSCAN_LEN(ctx) ((size_t)((ctx)->end - STRSCAN_PTR(ctx)))
 #line 114 "detokenize.nw"
-#line 286 "detokenize.nw"
+#line 289 "detokenize.nw"
 #line 9 "strscan.nw"
 struct strscan {
     char *beg, *end;
     int pos, fail;
 };
 #line 115 "detokenize.nw"
-#line 290 "detokenize.nw"
+#line 293 "detokenize.nw"
 #line 21 "strscan.nw"
 char *
 strscan_strdup(struct strscan *ctx);
@@ -71,12 +74,12 @@ exact1(struct strscan *ctx, int x);
 int
 hasatleast(struct strscan *ctx, size_t len);
 #line 116 "detokenize.nw"
-#line 168 "detokenize.nw"
+#line 171 "detokenize.nw"
 int status = OK;        /* exit status of command, initially OK */
 char *prog_name;        /* who we are */
 long tot_line_count;    /* total number of lines */
 #line 117 "detokenize.nw"
-#line 288 "detokenize.nw"
+#line 291 "detokenize.nw"
 #line 26 "strscan.nw"
 char *
 strscan_strdup(struct strscan *ctx)
@@ -163,7 +166,7 @@ int main(int argc, char **argv)
 {
 #line 37 "detokenize.nw"
     long input_line_number = 0;
-#line 260 "detokenize.nw"
+#line 263 "detokenize.nw"
     int file_count;         /* how many files there are */
     char *file_name;        /* Used to differentiate between *argv and '-' */
     int fd;                 /* file descriptor */
@@ -177,16 +180,16 @@ int main(int argc, char **argv)
     int got_eof = 0;        /* read got EOF */
     int got_cr = 0;         /* previous char was '\r' */
 #line 103 "detokenize.nw"
-#line 275 "detokenize.nw"
+#line 278 "detokenize.nw"
     prog_name = argv[0];
 #line 104 "detokenize.nw"
-#line 256 "detokenize.nw"
+#line 259 "detokenize.nw"
     file_count = argc - 1;
 #line 105 "detokenize.nw"
-#line 245 "detokenize.nw"
+#line 248 "detokenize.nw"
     argc--;
     do {
-#line 226 "detokenize.nw"
+#line 229 "detokenize.nw"
         if (file_count > 0) {
             file_name = *(++argv);
             if (strcmp(file_name, "-") == 0) {
@@ -203,17 +206,17 @@ int main(int argc, char **argv)
             fd = 0; /* stdin */
             file_name = "-";
         }
-#line 248 "detokenize.nw"
-#line 221 "detokenize.nw"
+#line 251 "detokenize.nw"
+#line 224 "detokenize.nw"
         line_start = line_end = buffer;
         line_count = 0;
-#line 249 "detokenize.nw"
-#line 212 "detokenize.nw"
+#line 252 "detokenize.nw"
+#line 215 "detokenize.nw"
         line_start = line_end = buffer;
         nc = read(fd, line_end, BUF_SIZE);
         if (nc > 0) {
             buf_end = buffer + nc;
-#line 182 "detokenize.nw"
+#line 185 "detokenize.nw"
             while (got_eof == 0) {
 #line 2 "detokenize--imports.nw"
                 if (line_end >= buf_end) {
@@ -260,7 +263,7 @@ int main(int argc, char **argv)
                         buf_end = line_end + nc;
                     }
                 }
-#line 184 "detokenize.nw"
+#line 187 "detokenize.nw"
                 c = *line_end++;
                 if (c == '\n') {
                     /* lf or cr-lf */
@@ -339,7 +342,7 @@ int main(int argc, char **argv)
                                 exit(1);
                                 break;
                         }
-#line 194 "detokenize.nw"
+#line 197 "detokenize.nw"
                     }
             #if CONVERT_CRLF_TO_LF
                     line_end += got_cr;
@@ -355,18 +358,18 @@ int main(int argc, char **argv)
                     got_cr = c == '\r';
                 }
             }
-#line 217 "detokenize.nw"
+#line 220 "detokenize.nw"
         }
-#line 250 "detokenize.nw"
-#line 178 "detokenize.nw"
+#line 253 "detokenize.nw"
+#line 181 "detokenize.nw"
         close(fd);
-#line 251 "detokenize.nw"
-#line 174 "detokenize.nw"
+#line 254 "detokenize.nw"
+#line 177 "detokenize.nw"
         tot_line_count += line_count;
-#line 252 "detokenize.nw"
+#line 255 "detokenize.nw"
     } while (--argc > 0);
 #line 106 "detokenize.nw"
-#line 279 "detokenize.nw"
+#line 282 "detokenize.nw"
     exit(status);
     return 0;
 #line 107 "detokenize.nw"

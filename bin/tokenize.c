@@ -12,8 +12,11 @@
 #ifndef _POSIX_C_SOURCE
 #define _POSIX_C_SOURCE 200112L
 #endif
+#ifndef _DEFAULT_SOURCE
+#define _DEFAULT_SOURCE
+#endif
 #line 153 "tokenize.nw"
-#line 178 "tokenize.nw"
+#line 181 "tokenize.nw"
 #include <stdlib.h>
 #include <stdio.h>
 #include <fcntl.h>
@@ -23,33 +26,33 @@
 #include <string.h>
 #include <assert.h>
 #line 154 "tokenize.nw"
-#line 200 "tokenize.nw"
+#line 203 "tokenize.nw"
 #define OK                  0   /* status code for successful run */
 #define CANNOT_OPEN_FILE    1   /* status code for file access error */
 #define LINE_TOO_LONG       2   /* line longer than BUF_SIZE - 1 */
 #define READ_ONLY           0   /* read access code for system open */
-#line 192 "tokenize.nw"
+#line 195 "tokenize.nw"
 #if BUFSIZ >= 512
 #define BUF_SIZE            BUFSIZ
 #else
 #define BUF_SIZE            512
 #endif
-#line 205 "tokenize.nw"
+#line 208 "tokenize.nw"
 #line 102 "tokenize.nw"
 #define CONVERT_CRLF_TO_LF 1
-#line 327 "tokenize.nw"
+#line 330 "tokenize.nw"
 #line 16 "strscan.nw"
 #define STRSCAN_PTR(ctx) ((ctx)->beg + (ctx)->pos)
 #define STRSCAN_LEN(ctx) ((size_t)((ctx)->end - STRSCAN_PTR(ctx)))
 #line 155 "tokenize.nw"
-#line 329 "tokenize.nw"
+#line 332 "tokenize.nw"
 #line 9 "strscan.nw"
 struct strscan {
     char *beg, *end;
     int pos, fail;
 };
 #line 156 "tokenize.nw"
-#line 333 "tokenize.nw"
+#line 336 "tokenize.nw"
 #line 3 "localely-dist.nw"
 #line 5 "localely-dist.nw"
 int C_isascii(int ch);
@@ -116,12 +119,12 @@ exact1(struct strscan *ctx, int x);
 int
 hasatleast(struct strscan *ctx, size_t len);
 #line 157 "tokenize.nw"
-#line 209 "tokenize.nw"
+#line 212 "tokenize.nw"
 int status = OK;        /* exit status of command, initially OK */
 char *prog_name;        /* who we are */
 long tot_line_count;    /* total number of lines */
 #line 158 "tokenize.nw"
-#line 331 "tokenize.nw"
+#line 334 "tokenize.nw"
 #line 7 "localely-dist.nw"
 #line 9 "localely-dist.nw"
 int C_isascii(int ch)
@@ -324,7 +327,7 @@ int main(int argc, char **argv)
 {
 #line 29 "tokenize.nw"
     int need_nl = 0;
-#line 303 "tokenize.nw"
+#line 306 "tokenize.nw"
     int file_count;         /* how many files there are */
     char *file_name;        /* Used to differentiate between *argv and '-' */
     int fd;                 /* file descriptor */
@@ -338,16 +341,16 @@ int main(int argc, char **argv)
     int got_eof = 0;        /* read got EOF */
     int got_cr = 0;         /* previous char was '\r' */
 #line 144 "tokenize.nw"
-#line 318 "tokenize.nw"
+#line 321 "tokenize.nw"
     prog_name = argv[0];
 #line 145 "tokenize.nw"
-#line 299 "tokenize.nw"
+#line 302 "tokenize.nw"
     file_count = argc - 1;
 #line 146 "tokenize.nw"
-#line 288 "tokenize.nw"
+#line 291 "tokenize.nw"
     argc--;
     do {
-#line 269 "tokenize.nw"
+#line 272 "tokenize.nw"
         if (file_count > 0) {
             file_name = *(++argv);
             if (strcmp(file_name, "-") == 0) {
@@ -364,17 +367,17 @@ int main(int argc, char **argv)
             fd = 0; /* stdin */
             file_name = "-";
         }
-#line 291 "tokenize.nw"
-#line 264 "tokenize.nw"
+#line 294 "tokenize.nw"
+#line 267 "tokenize.nw"
         line_start = line_end = buffer;
         line_count = 0;
-#line 292 "tokenize.nw"
-#line 255 "tokenize.nw"
+#line 295 "tokenize.nw"
+#line 258 "tokenize.nw"
         line_start = line_end = buffer;
         nc = read(fd, line_end, BUF_SIZE);
         if (nc > 0) {
             buf_end = buffer + nc;
-#line 223 "tokenize.nw"
+#line 226 "tokenize.nw"
 #line 15 "tokenize.nw"
 #line 37 "tokenize.nw"
             if (need_nl) {
@@ -383,7 +386,7 @@ int main(int argc, char **argv)
             }
 #line 16 "tokenize.nw"
             printf("0 %s\n", file_name);
-#line 224 "tokenize.nw"
+#line 227 "tokenize.nw"
             while (got_eof == 0) {
 #line 2 "tokenize--imports.nw"
                 if (line_end >= buf_end) {
@@ -430,7 +433,7 @@ int main(int argc, char **argv)
                         buf_end = line_end + nc;
                     }
                 }
-#line 226 "tokenize.nw"
+#line 229 "tokenize.nw"
                 c = *line_end++;
                 if (c == '\n') {
                     /* lf or cr-lf */
@@ -539,7 +542,7 @@ int main(int argc, char **argv)
                         }
 #line 21 "tokenize.nw"
                         printf("1 %ld\n", line_count);
-#line 236 "tokenize.nw"
+#line 239 "tokenize.nw"
                     }
             #if CONVERT_CRLF_TO_LF
                     line_end += got_cr;
@@ -557,18 +560,18 @@ int main(int argc, char **argv)
             }
 #line 25 "tokenize.nw"
             printf("2 \n");
-#line 260 "tokenize.nw"
+#line 263 "tokenize.nw"
         }
-#line 293 "tokenize.nw"
-#line 219 "tokenize.nw"
+#line 296 "tokenize.nw"
+#line 222 "tokenize.nw"
         close(fd);
-#line 294 "tokenize.nw"
-#line 215 "tokenize.nw"
+#line 297 "tokenize.nw"
+#line 218 "tokenize.nw"
         tot_line_count += line_count;
-#line 295 "tokenize.nw"
+#line 298 "tokenize.nw"
     } while (--argc > 0);
 #line 147 "tokenize.nw"
-#line 322 "tokenize.nw"
+#line 325 "tokenize.nw"
     exit(status);
     return 0;
 #line 148 "tokenize.nw"

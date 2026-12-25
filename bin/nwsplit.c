@@ -12,8 +12,11 @@
 #ifndef _POSIX_C_SOURCE
 #define _POSIX_C_SOURCE 200112L
 #endif
+#ifndef _DEFAULT_SOURCE
+#define _DEFAULT_SOURCE
+#endif
 #line 113 "nwsplit.nw"
-#line 138 "nwsplit.nw"
+#line 141 "nwsplit.nw"
 #include <stdlib.h>
 #include <stdio.h>
 #include <fcntl.h>
@@ -23,33 +26,33 @@
 #include <string.h>
 #include <assert.h>
 #line 114 "nwsplit.nw"
-#line 160 "nwsplit.nw"
+#line 163 "nwsplit.nw"
 #define OK                  0   /* status code for successful run */
 #define CANNOT_OPEN_FILE    1   /* status code for file access error */
 #define LINE_TOO_LONG       2   /* line longer than BUF_SIZE - 1 */
 #define READ_ONLY           0   /* read access code for system open */
-#line 152 "nwsplit.nw"
+#line 155 "nwsplit.nw"
 #if BUFSIZ >= 512
 #define BUF_SIZE            BUFSIZ
 #else
 #define BUF_SIZE            512
 #endif
-#line 165 "nwsplit.nw"
+#line 168 "nwsplit.nw"
 #line 11 "nwsplit.nw"
 #define CONVERT_CRLF_TO_LF 1
-#line 285 "nwsplit.nw"
+#line 288 "nwsplit.nw"
 #line 16 "strscan.nw"
 #define STRSCAN_PTR(ctx) ((ctx)->beg + (ctx)->pos)
 #define STRSCAN_LEN(ctx) ((size_t)((ctx)->end - STRSCAN_PTR(ctx)))
 #line 115 "nwsplit.nw"
-#line 287 "nwsplit.nw"
+#line 290 "nwsplit.nw"
 #line 9 "strscan.nw"
 struct strscan {
     char *beg, *end;
     int pos, fail;
 };
 #line 116 "nwsplit.nw"
-#line 291 "nwsplit.nw"
+#line 294 "nwsplit.nw"
 #line 52 "nwsplit.nw"
 static int found_chunk(struct strscan *ctx);
 #line 71 "nwsplit.nw"
@@ -75,12 +78,12 @@ exact1(struct strscan *ctx, int x);
 int
 hasatleast(struct strscan *ctx, size_t len);
 #line 117 "nwsplit.nw"
-#line 169 "nwsplit.nw"
+#line 172 "nwsplit.nw"
 int status = OK;        /* exit status of command, initially OK */
 char *prog_name;        /* who we are */
 long tot_line_count;    /* total number of lines */
 #line 118 "nwsplit.nw"
-#line 289 "nwsplit.nw"
+#line 292 "nwsplit.nw"
 #line 56 "nwsplit.nw"
 static int found_chunk(struct strscan *ctx)
 {
@@ -188,7 +191,7 @@ int main(int argc, char **argv)
 #line 47 "nwsplit.nw"
     int inside_chunk = 0;
     long id = 0;
-#line 261 "nwsplit.nw"
+#line 264 "nwsplit.nw"
     int file_count;         /* how many files there are */
     char *file_name;        /* Used to differentiate between *argv and '-' */
     int fd;                 /* file descriptor */
@@ -202,16 +205,16 @@ int main(int argc, char **argv)
     int got_eof = 0;        /* read got EOF */
     int got_cr = 0;         /* previous char was '\r' */
 #line 104 "nwsplit.nw"
-#line 276 "nwsplit.nw"
+#line 279 "nwsplit.nw"
     prog_name = argv[0];
 #line 105 "nwsplit.nw"
-#line 257 "nwsplit.nw"
+#line 260 "nwsplit.nw"
     file_count = argc - 1;
 #line 106 "nwsplit.nw"
-#line 246 "nwsplit.nw"
+#line 249 "nwsplit.nw"
     argc--;
     do {
-#line 227 "nwsplit.nw"
+#line 230 "nwsplit.nw"
         if (file_count > 0) {
             file_name = *(++argv);
             if (strcmp(file_name, "-") == 0) {
@@ -228,17 +231,17 @@ int main(int argc, char **argv)
             fd = 0; /* stdin */
             file_name = "-";
         }
-#line 249 "nwsplit.nw"
-#line 222 "nwsplit.nw"
+#line 252 "nwsplit.nw"
+#line 225 "nwsplit.nw"
         line_start = line_end = buffer;
         line_count = 0;
-#line 250 "nwsplit.nw"
-#line 213 "nwsplit.nw"
+#line 253 "nwsplit.nw"
+#line 216 "nwsplit.nw"
         line_start = line_end = buffer;
         nc = read(fd, line_end, BUF_SIZE);
         if (nc > 0) {
             buf_end = buffer + nc;
-#line 183 "nwsplit.nw"
+#line 186 "nwsplit.nw"
             while (got_eof == 0) {
 #line 2 "nwsplit--imports.nw"
                 if (line_end >= buf_end) {
@@ -285,7 +288,7 @@ int main(int argc, char **argv)
                         buf_end = line_end + nc;
                     }
                 }
-#line 185 "nwsplit.nw"
+#line 188 "nwsplit.nw"
                 c = *line_end++;
                 if (c == '\n') {
                     /* lf or cr-lf */
@@ -336,7 +339,7 @@ int main(int argc, char **argv)
                             fwrite(line_start, 1, line_length, stdout);
                             fprintf(stdout, "\n");
                         }
-#line 195 "nwsplit.nw"
+#line 198 "nwsplit.nw"
                     }
             #if CONVERT_CRLF_TO_LF
                     line_end += got_cr;
@@ -352,18 +355,18 @@ int main(int argc, char **argv)
                     got_cr = c == '\r';
                 }
             }
-#line 218 "nwsplit.nw"
+#line 221 "nwsplit.nw"
         }
-#line 251 "nwsplit.nw"
-#line 179 "nwsplit.nw"
+#line 254 "nwsplit.nw"
+#line 182 "nwsplit.nw"
         close(fd);
-#line 252 "nwsplit.nw"
-#line 175 "nwsplit.nw"
+#line 255 "nwsplit.nw"
+#line 178 "nwsplit.nw"
         tot_line_count += line_count;
-#line 253 "nwsplit.nw"
+#line 256 "nwsplit.nw"
     } while (--argc > 0);
 #line 107 "nwsplit.nw"
-#line 280 "nwsplit.nw"
+#line 283 "nwsplit.nw"
     exit(status);
     return 0;
 #line 108 "nwsplit.nw"
