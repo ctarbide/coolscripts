@@ -40,11 +40,14 @@ GIT_DIR=${GIT_WORK_TREE}__git-sandbox
 export GIT_DIR GIT_WORK_TREE
 
 if [ ! -d "${GIT_DIR}/refs" ]; then
-    echo 'git-sandbox repository does not exist yet, create a new one? ("yes" to confirm)'
-    read ans
-    if [ x"${ans}" != xyes ]; then
-        echo 'aborting'
-        exit
+    # only ask when there is someone to answer, otherwise just create it
+    if [ -t 0 ]; then
+        echo 'git-sandbox repository does not exist yet, create a new one? ("yes" to confirm)'
+        read ans
+        if [ x"${ans}" != xyes ]; then
+            echo 'aborting'
+            exit
+        fi
     fi
     git init
     rm -f "${GIT_DIR}"/hooks/*.sample
@@ -97,8 +100,9 @@ case "${#}_${1}" in
         ;;
     2_add)
         case "${2}" in
-            -u)
-                # 'git add -u' has the ability to stage deleted files,
+            -u | -A | --all | --update)
+                # 'git add -u' has the ability to stage deleted files
+                # (and 'git add -A' also stages untracked ones),
                 # this don't match well with git-sandbox.sh intended
                 # purpose/workflow, for explicit commands use 'exec'
                 # instead of 'add'
