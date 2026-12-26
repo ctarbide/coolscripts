@@ -1,5 +1,12 @@
 #!/bin/sh
+
 set -eu
+
+thispath=`perl -MCwd=realpath -le'print(realpath(\$ARGV[0]))' -- "${0}"`
+thisdir=${thispath%/*}
+binpath=${thisdir}/../bin
+
+cd "${thisdir}"
 
 run_test(){
     prefix=$1; shift

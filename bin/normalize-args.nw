@@ -110,20 +110,21 @@ sub normalize_args ($) {
 }
 @
 
+remove comments before normalization
+
 <<normalize-args.sh>>=
 <<perl preamble>>
-print for normalize_args do {local $/; <>};
+(my $input = do {local $/; <>}) =~ s,^[ \t]*#.*\n,,mg;
+print for normalize_args $input;
 @
 
 <<normalize-args.pl>>=
-<<perl preamble>>
-(my $input = do {local $/; <>}) =~ s,^[ \t]*#name[ \t]+.*\n,,mg;
-print for normalize_args $input;
+<<normalize-args.sh>>
 @
 
 <<normalize-args-as-sets.pl>>=
 <<perl preamble>>
-(my $input = do {local $/; <>}) =~ s,^[ \t]*#name[ \t]+.*\n,,mg;
+(my $input = do {local $/; <>}) =~ s,^[ \t]*#.*\n,,mg;
 print qq{set -- \042\$\@\042 $_;} for sort(normalize_args($input));
 @
 
@@ -149,9 +150,10 @@ while (length $input) {
     my ($before, $name_after, $after) = split m{^[ \t]*#name[ \t]+(.*)\n}mg, $input, 2;
     if (length $before) {
         push @names, $name;
+        $before =~ s,^[ \t]*#.*\n,,mg; # remove comments
         $args{$name} = [ normalize_args $before ];
     }
-    last if $before eq $input; # didn't advance
+    last unless defined $after; # didn't advance
     $name = $name_after;
     $input = $after;
 }

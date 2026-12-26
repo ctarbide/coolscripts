@@ -6,6 +6,8 @@ thispath=`perl -MCwd=realpath -le'print(realpath(\$ARGV[0]))' -- "${0}"`
 thisdir=${thispath%/*}
 binpath=${thisdir}/../bin
 
+cd "${thisdir}"
+
 normalize_args_sets=${NORMALIZE_ARGS_SET:-${binpath}/normalize-args-as-sets.pl}
 normalize_args_nw=${NORMALIZE_ARGS_NW:-${binpath}/normalize-args-as-nw.pl}
 

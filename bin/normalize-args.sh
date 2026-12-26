@@ -77,4 +77,5 @@ sub normalize_args ($) {
     }
     return @args;
 }
-print for normalize_args do {local $/; <>};
+(my $input = do {local $/; <>}) =~ s,^[ \t]*#.*\n,,mg;
+print for normalize_args $input;

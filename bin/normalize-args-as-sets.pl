@@ -77,5 +77,5 @@ sub normalize_args ($) {
     }
     return @args;
 }
-(my $input = do {local $/; <>}) =~ s,^[ \t]*#name[ \t]+.*\n,,mg;
+(my $input = do {local $/; <>}) =~ s,^[ \t]*#.*\n,,mg;
 print qq{set -- \042\$\@\042 $_;} for sort(normalize_args($input));

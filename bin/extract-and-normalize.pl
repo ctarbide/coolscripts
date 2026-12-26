@@ -404,7 +404,9 @@ if ($no_op) {
         }
         {
             my $name = $chunk;
-            my @args = sort(normalize_args(join(q{ }, @outputlines)));
+            my $input = join(qq{\n}, @outputlines);
+            $input =~ s,^[ \t]*#.*\n,,mg; # remove comments
+            my @args = sort(normalize_args($input));
             print qq{<<set ${name}>>=};
             for my $arg (@args) {
                 print qq{set -- \042\$\@\042 $arg;};

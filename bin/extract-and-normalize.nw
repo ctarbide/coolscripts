@@ -7,7 +7,9 @@ same options as nofake, customized output
 
 <<extract-and-normalize.pl - normalize @outputlines>>=
 my $name = $chunk;
-my @args = sort(normalize_args(join(q{ }, @outputlines)));
+my $input = join(qq{\n}, @outputlines);
+$input =~ s,^[ \t]*#.*\n,,mg; # remove comments
+my @args = sort(normalize_args($input));
 <<normalize-args - set name>>
 <<normalize-args - push name>>
 @

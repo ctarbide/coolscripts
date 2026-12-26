@@ -82,9 +82,10 @@ while (length $input) {
     my ($before, $name_after, $after) = split m{^[ \t]*#name[ \t]+(.*)\n}mg, $input, 2;
     if (length $before) {
         push @names, $name;
+        $before =~ s,^[ \t]*#.*\n,,mg; # remove comments
         $args{$name} = [ normalize_args $before ];
     }
-    last if $before eq $input; # didn't advance
+    last unless defined $after; # didn't advance
     $name = $name_after;
     $input = $after;
 }
