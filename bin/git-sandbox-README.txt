@@ -2,7 +2,7 @@
 WHAT IT IS
   A "side-car" git repository sharing the work tree of an official one:
 
-    /path/proj/.git            official repo: history, index, refs untouched
+    /path/proj/.git            official repo: history untouched
     /path/proj__git-sandbox/   sandbox repo: own history, index, refs
     /path/proj/                work tree, SHARED by both
 
@@ -13,12 +13,11 @@ WHAT IT IS
     1. Recon: snapshot files, then see exactly what changed since, including
        files the official repo ignores or doesn't track.
     2. Practical experiments: edit, build, break and commit freely without
-       disturbing the official history and index.
+       disturbing the official history.
 
-  Modifying the work tree for exploration is FINE and expected. What must stay
-  undisturbed is the official repo's history and index. So don't run plain
-  git add/commit/stash/reset/checkout etc. as part of an experiment; use
-  git-sandbox.sh instead.
+  Modifying the work tree for exploration is FINE and expected. What must
+  stay undisturbed is the official repo's history: commit experiments to the
+  sandbox, not to the official repo.
 
 MODUS OPERANDI (differences from git)
   - Only files you explicitly add are known. Untracked files are not reported

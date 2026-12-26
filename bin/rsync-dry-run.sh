@@ -35,6 +35,7 @@ while ( m{^ \s \d+ \s files \.\.\. \015 }xi ) { s,^.*?\015,, };
 next if m{^ \s* $}xi;
 next if m{^ building \s file \s list .* $}xi;
 next if m{^ sending \s incremental \s file \s list $}xi;
+next if m{^ receiving \s incremental \s file \s list $}xi;
 next if m{^ receiving \s file \s list \s \.\.\. .* $}xi;
 next if m{^ \d+ \s files \s to \s consider \s* $}xi;
 last if m{^ sent \s \d[\d,]* \s bytes \s .* $}xi;
