@@ -50,6 +50,7 @@ if [ ! -d "${GIT_DIR}/refs" ]; then
         fi
     fi
     git init
+    git config --local --unset core.worktree
     rm -f "${GIT_DIR}"/hooks/*.sample
 fi
 
