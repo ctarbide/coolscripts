@@ -76,13 +76,9 @@ sub normalize_args ($) {
             die q{exhaustion};
         }
     }
-    if (@acc) {
-        if ($mode eq q{u}) {
-            push @args, arg_is_cooked @acc;
-        } else {
-            die q{syntax error};
-        }
-    } elsif ($mode ne q{w}) {
+    if ($mode eq q{u}) {
+       push @args, arg_is_cooked @acc;
+    } elsif (@acc or $mode ne q{w}) {
         die qq{syntax error, mode: ${mode}};
     }
     return @args;
