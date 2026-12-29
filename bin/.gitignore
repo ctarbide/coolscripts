@@ -18,3 +18,5 @@
 /detokenize
 /parse
 /u16le-to-bits
+/normalize-args
+/nofake-in-go
