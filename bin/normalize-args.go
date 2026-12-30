@@ -25,13 +25,13 @@ func (m parseMode) String() string {
 	case modeWhitespace:
 		return "whitespace"
 	case modeUnquoted:
-		return "unquote"
+		return "unquoted"
 	case modeSingleQuoted:
 		return "single-quoted"
 	case modeDoubleQuoted:
 		return "double-quoted"
 	default:
-		return fmt.Sprintf("unknown(%s)", m)
+		return fmt.Sprintf("unknown(%d)", m)
 	}
 }
 
@@ -142,7 +142,7 @@ func NormalizeArgs(input []byte) ([]string, error) {
 	if mode == modeUnquoted {
 		args = append(args, quoteArg(string(acc)))
 	} else if len(acc) > 0 || mode != modeWhitespace {
-		return nil, fmt.Errorf("syntax error, mode: %d", mode)
+		return nil, fmt.Errorf("syntax error, mode: %s", mode)
 	}
 	return args, nil
 }
@@ -171,12 +171,12 @@ func readInput(paths []string) ([]byte, error) {
 func run(paths []string, out io.Writer) error {
 	raw, err := readInput(paths)
 	if err != nil {
-		return nil
+		return err
 	}
 	cleaned := commentLineRe.ReplaceAll(raw, nil)
 	args, err := NormalizeArgs(cleaned)
 	if err != nil {
-		return nil
+		return err
 	}
 	bw := bufio.NewWriter(out)
 	for _, arg := range args {

@@ -60,7 +60,8 @@ for i in ${1+"$@"}; do
         continue
     fi
 
-    cp -avL "${i}" "${out}"
+    cp -aL "${i}" "${out}"
     chmod a-wx "${out}"
     gzip "${out}"
+    printf -- '"%s" -> "%s"\n' "${i}" "${out}.gz"
 done
