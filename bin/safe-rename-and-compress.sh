@@ -56,7 +56,8 @@ for i in ${1+"$@"}; do
         continue
     fi
 
-    mv -v "${i}" "${out}"
+    mv "${i}" "${out}"
     chmod a-w "${out}"
     gzip -9 "${out}"
+    printf -- '"%s" -> "%s"\n' "${i}" "${out}.gz"
 done

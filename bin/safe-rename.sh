@@ -71,10 +71,12 @@ for i in ${1+"$@"}; do
     fi
 
     if [ x"${copy_instead}" = xtrue ]; then
-        cp -av "${i}" "${out}"
+        cp -a "${i}" "${out}"
+        printf -- '"%s" -> "%s"\n' "${i}" "${out}"
     else
-        mv -v "${i}" "${out}"
+        mv "${i}" "${out}"
         chmod a-w "${out}"
+        printf -- '"%s" -> "%s"\n' "${i}" "${out}"
     fi
 
     if [ x"${git_add}" = xtrue ]; then
