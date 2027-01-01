@@ -19,6 +19,7 @@ trap 'rm_tmpfiles' 0 1 2 3 15
 
 u0Aa(){
 perl -le'
+$SIG{PIPE} = q{DEFAULT};
 @map = map {chr} 48..57, 65..90, 97..122;
 while (read(STDIN,$d,64)) {
     for $x (unpack(q{C*},$d)) {
@@ -30,6 +31,7 @@ while (read(STDIN,$d,64)) {
 
 r0Aa(){
 perl -le'
+$SIG{PIPE} = q{DEFAULT};
 @map = map {chr} 48..57, 65..90, 97..122;
 sub r{int(rand(scalar(@map)))}
 for (;;) { print $map[r] }' |

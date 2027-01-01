@@ -1,6 +1,7 @@
 
 <<sh preamble>>=
 #!/bin/sh
+# generated from cstrng.nw
 set -eu
 @
 
@@ -33,6 +34,7 @@ sub seed () {
 <<seed.sh>>=
 <<sh preamble>>
 exec perl <<seed required modules>> -le'
+    $SIG{PIPE} = q{DEFAULT};
     <<sub seed>>
     if ($ARGV[0] =~ /^(\d+)$/) {
         my $times = $1;

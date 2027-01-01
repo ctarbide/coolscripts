@@ -1,6 +1,8 @@
 #!/bin/sh
+# generated from cstrng.nw
 set -eu
 exec perl -MConfig -MTime::HiRes=time,clock -MScalar::Util=refaddr -le'
+    $SIG{PIPE} = q{DEFAULT};
     my $seed_const = sprintf(qq{[%s]\t%s:%s:%s}, $Config{cf_time}, getppid, $$, refaddr(\%ENV));
     my $seed_ccnt = 0;
     my $n = 0;

@@ -31,6 +31,7 @@ fi
 set -- "${key}"
 
 exec perl -MDigest::SHA=sha512 -0777 -e'
+    $SIG{PIPE} = q{DEFAULT};
     $_ = <>;
     $k = length($_).qq{:${_},};
     while (++$n) {
