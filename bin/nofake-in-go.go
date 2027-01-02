@@ -1,3 +1,4 @@
+
 package main
 
 import (
@@ -321,7 +322,9 @@ func (n *NoFake) Extract(parentFile string, parentLine int, chunk string) ([]out
 				refItems = refItems[1:]
 			}
 			if len(refItems) > 1 {
-				// multi-line chunk expansion
+				// include earlier inline expansions in the first line and its indent
+				before = acc + before
+				acc = ""
 				beforeHasContent := !isBlank(before)
 				indent := computeIndent(before)
 				first := refItems[0]

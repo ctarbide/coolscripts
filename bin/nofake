@@ -119,7 +119,7 @@ my %being_extracted = ();
 sub extract {
     my ($prefix, $parent_fname, $parent_lnum, $chunk) = @_;
     if ($being_extracted{$chunk}) {
-        Carp::croak("ERROR: Code chunk <<$chunk>> is used in its" .
+        Carp::croak("ERROR: The chunk <<$chunk>> is used in its" .
             " own definition (at ${parent_fname}:${parent_lnum}).");
     }
     $being_extracted{$chunk}++;
@@ -128,7 +128,7 @@ sub extract {
     my @input = get_many($chunks{$chunk});
     unless (@input) {
         $carp_or_croak->(
-            "WARNING: Code chunk <<${chunk}>> is empty" .
+            "WARNING: The chunk <<${chunk}>> is empty" .
             " (at ${parent_fname}:${parent_lnum}).");
     }
     if ($list_roots and @input) {
@@ -175,6 +175,9 @@ sub extract {
                     }
                     if (@chunkreflines > 1) {
                         # case: many lines
+                        # include earlier inline expansions in the first line and its indent
+                        $before = $acc . $before;
+                        $acc = '';
                         my $indent;
                         my $before_has_content = $before !~ m{^\s*$};
                         if ($before_has_content) {
@@ -230,7 +233,7 @@ sub extract {
                         next;
                     }
                 } else {
-                    $carp_or_croak->("WARNING: Code chunk <<${chunkref}>>" .
+                    $carp_or_croak->("WARNING: The chunk <<${chunkref}>>" .
                         " does not exist (at ${fname}:${lnum}).");
                 }
             } else {
@@ -363,7 +366,7 @@ if ($no_op) {
     }
     for my $chunk (@chunks) {
         if (!$chunks_options{$chunk}) {
-            Carp::croak("ERROR: The root chunk <<${chunk}>> was" .
+            Carp::croak("ERROR: The chunk <<${chunk}>> was" .
                 " not defined.");
         }
     }

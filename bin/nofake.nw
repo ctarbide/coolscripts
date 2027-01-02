@@ -454,6 +454,9 @@ my @chunkreflines = extract($prefix . $before, $fname,
 <<propagate header special items>>
 if (@chunkreflines > 1) {
     # case: many lines
+    # include earlier inline expansions in the first line and its indent
+    $before = $acc . $before;
+    $acc = '';
     <<setup \$indent and \$before\_has\_content>>
     my $first = shift(@chunkreflines);
     my $last = pop(@chunkreflines);
@@ -499,7 +502,7 @@ if (@chunkreflines > 1) {
 @
 
 <<warn chunk does not exit>>=
-$carp_or_croak->("WARNING: Code chunk @<<${chunkref}@>>" .
+$carp_or_croak->("WARNING: The chunk @<<${chunkref}@>>" .
     " does not exist (at ${fname}:${lnum}).");
 @
 
@@ -553,7 +556,7 @@ if (@res and ref($res[-1]) eq 'ARRAY') {
 @
 
 <<error recursive chunk definition>>=
-Carp::croak("ERROR: Code chunk @<<$chunk@>> is used in its" .
+Carp::croak("ERROR: The chunk @<<$chunk@>> is used in its" .
     " own definition (at ${parent_fname}:${parent_lnum}).");
 @
 
@@ -570,7 +573,7 @@ sub extract {
     my @input = get_many($chunks{$chunk});
     unless (@input) {
         $carp_or_croak->(
-            "WARNING: Code chunk @<<${chunk}@>> is empty" .
+            "WARNING: The chunk @<<${chunk}@>> is empty" .
             " (at ${parent_fname}:${parent_lnum}).");
     }
     <<remove chunk data if listing roots>>
@@ -789,7 +792,7 @@ for my $item (extract('', $first_fname, $first_lnum, $chunk)) {
 
 <<verify \$chunk is defined>>=
 if (!$chunks_options{$chunk}) {
-    Carp::croak("ERROR: The root chunk @<<${chunk}@>> was" .
+    Carp::croak("ERROR: The chunk @<<${chunk}@>> was" .
         " not defined.");
 }
 @
